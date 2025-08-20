@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Candidatos - Monterrey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta property="og:title" content="Portal de Candidatos - Monterrey">
+    <meta property="og:description" content="Regístrate para oportunidades laborales en empresas de Monterrey">
+    <meta property="og:image" content="https://placehold.co/1200x630/4F46E5/FFFFFF?text=Portal+Candidatos">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .primary-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        .hidden { display: none; }
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            max-width: 400px;
+            width: 90%;
+        }
+        .logo-style {
+            font-weight: 700;
+            font-size: 32px;
+            color: #1f2937;
+            position: relative;
+        }
+        .logo-style::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #4f46e5;
+            border-radius: 2px;
+        }
+        .registration-view {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Vista de Login para Administradores -->
+    <div id="loginView" class="login-container">
+        <div class="login-card text-center">
+            <div class="logo-style mb-6">Portal Empresas</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Panel de Administración</h2>
+            <p class="text-gray-600 mb-6">Acceso solo para reclutadores autorizados</p>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <input type="password" id="adminPassword" required 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                           placeholder="Contraseña de administrador">
+                </div>
+                <button type="submit" class="w-full primary-gradient text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                    <i class="fas fa-lock mr-2"></i>Acceder al Panel
+                </button>
+            </form>
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <p class="text-sm text-blue-800">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    ¿Eres candidato? <a href="#" onclick="showRegistrationView()" class="font-semibold underline">Regístrate aquí</a>
+                </p>
+            </div>
+            <div id="loginError" class="mt-4 p-3 bg-red-50 text-red-700 rounded-lg hidden">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                Contraseña incorrecta. Intenta nuevamente.
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Registro para Candidatos -->
+    <div id="registrationView" class="registration-view hidden">
+        <!-- Header para candidatos -->
+        <header class="primary-gradient text-white py-6">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <div class="logo-style text-white mb-2">Portal Empresas</div>
+                    <h1 class="text-2xl font-bold mb-2">¡Encuentra Tu Trabajo Ideal!</h1>
+                    <p class="text-lg opacity-90">Oportunidades en Monterrey y Área Metropolitana</p>
+                </div>
+            </div>
+        </header>
+        <!-- Información general -->
+        <section class="py-8">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                        <i class="fas fa-building mr-2 text-indigo-500"></i>
+                        Oportunidades Laborales Disponibles
+                    </h2>
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <!-- Empresas disponibles -->
+                        <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg">
+                            <i class="fas fa-industry text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800 mb-2">Manufactura</h3>
+                            <p class="text-sm text-gray-600">Empresas líderes en producción</p>
+                        </div>
+                        <div class="text-center p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg">
+                            <i class="fas fa-warehouse text-3xl text-green-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800 mb-2">Logística</h3>
+                            <p class="text-sm text-gray-600">Almacenes y distribución</p>
+                        </div>
+                        <div class="text-center p-6 bg-gradient-to-br from-purple-50 to-violet-50 rounded-lg">
+                            <i class="fas fa-headset text-3xl text-purple-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800 mb-2">Servicios</h3>
+                            <p class="text-sm text-gray-600">Atención al cliente y más</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Beneficios generales -->
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">💰 Beneficios Comunes:</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Salarios competitivos</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Prestaciones de ley</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Oportunidades de crecimiento</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Ambiente laboral positivo</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Capacitación constante</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Seguro médico</li>
+                            </ul>
+                        </div>
+                        <!-- Puedes agregar más información aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script>
+    function showRegistrationView() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('registrationView').classList.remove('hidden');
+    }
+    function showLoginView() {
+        document.getElementById('registrationView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+    }
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const pass = document.getElementById('adminPassword').value;
+        // Contraseña placeholder: admin123
+        if (pass === 'admin123') {
+            // En vez de redirigir, solo muestra un mensaje temporal
+            alert('Acceso concedido al panel de administración.');
+            // Aquí puedes poner la lógica real de tu panel de admin
+        } else {
+            document.getElementById('loginError').classList.remove('hidden');
+        }
+    });
+    </script>
+</body>
+</html>
